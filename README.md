@@ -4,9 +4,9 @@ Strafe Coach shows CS2 players how fast they were moving when they fired. It run
 
 ## Try it on AimFun
 
-**[Join AimFun via Steam](https://ptxdk.github.io/cs2-strafe-coach/)** · [Download the Strafe Coach HUD on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899665)
+**[Join NVM.DK AimFun via Steam](https://ptxdk.github.io/cs2-strafe-coach/)** · [Download the Strafe Coach HUD on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899665)
 
-No manual plugin installation is needed. Open the join page, select **Join AimFun via Steam**, and accept any in-game Workshop download prompts. The server requests the HUD and the current map automatically.
+No manual plugin installation is needed. Open the join page, select **Join NVM.DK AimFun via Steam**, and accept any in-game Workshop download prompts. The server requests the HUD and the current map automatically.
 
 Alternatively, paste this command into the CS2 developer console.
 
