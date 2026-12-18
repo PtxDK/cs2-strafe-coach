@@ -1,8 +1,24 @@
 # Strafe Coach
 
-Strafe Coach shows CS2 players how fast they were moving when they fired. It runs on community servers with CounterStrikeSharp and a Panorama HUD. Independent project, unaffiliated with COPE, its creators or Valve. The server requests a [small Workshop HUD](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899665) on connection. No launcher, demo upload or insecure mode.
+Strafe Coach shows CS2 players how fast they were moving when they fired. It runs on community servers with CounterStrikeSharp and a Panorama HUD. Independent project, unaffiliated with COPE, its creators or Valve.
 
-**Players** can join a supported server, accept the Workshop download if prompted, and type `!coach live` in chat. The default mode shows highlights after each round.
+## Try it on AimFun
+
+**[Join AimFun via Steam](https://ptxdk.github.io/cs2-strafe-coach/)** · [Download the Strafe Coach HUD on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857899665)
+
+No manual plugin installation is needed. Open the join page, select **Join AimFun via Steam**, and accept any in-game Workshop download prompts. The server requests the HUD and the current map automatically.
+
+Alternatively, paste this command into the CS2 developer console.
+
+```text
+connect 51.195.47.61:31015
+```
+
+You can also paste this Steam URL into your browser address bar.
+
+`steam://connect/51.195.47.61:31015`
+
+Type `!coach live` in chat to see your movement graph. By default, highlights appear after each round.
 
 **Server operators** can [download Alpha 9](https://github.com/PtxDK/cs2-strafe-coach/releases/tag/v0.1.0-alpha.9) and follow the [installation steps](#server-setup).
 
