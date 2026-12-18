@@ -1,12 +1,21 @@
 using CounterStrikeSharp.API.Modules.Cvars;
+using CounterStrikeSharp.API.Modules.Commands;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Utils;
 
-public sealed class StrafeCoach : BasePlugin
+public sealed class CoachConfig : BasePluginConfig
 {
+    public bool EnableCoachAlias { get; set; }
+}
+
+public sealed class StrafeCoach : BasePlugin, IPluginConfig<CoachConfig>
+{
+    public CoachConfig Config { get; set; } = new();
+    public void OnConfigParsed(CoachConfig config) => Config = config;
+
     public override string ModuleName => "Strafe Coach";
-    public override string ModuleVersion => "0.1.0-alpha.9";
+    public override string ModuleVersion => "0.1.0-alpha.10";
     public override string ModuleAuthor => "Strafe Coach contributors";
     private readonly Dictionary<int, PlayerCoach> players = new();
     private bool ended, matchEnded;
@@ -29,20 +38,28 @@ public sealed class StrafeCoach : BasePlugin
 
     private static void Help(CCSPlayerController p, PlayerCoach s)
     {
-        p.PrintToChat($"[Coach] {s.Mode} | !coach live = live + highlights | !coach recap = round highlights | !coach off = hide");
-        p.PrintToChat("[Coach] Type !coach to toggle your last mode.");
+        p.PrintToChat($"[Strafe Coach] {s.Mode} | !cope live = live + highlights | !cope recap = round highlights | !cope off = hide");
+        p.PrintToChat("[Strafe Coach] !cope toggles your last mode. !cope help shows these commands.");
         s.Announced = true;
+    }
+
+    private void HandleCommand(CCSPlayerController? player, CommandInfo cmd)
+    {
+        if (player == null || player.IsBot) return;
+        var state = Get(player.Slot);
+        if (cmd.ArgCount <= 2)
+        {
+            string arg = cmd.ArgCount == 2 ? cmd.GetArg(1) : "";
+            if (!arg.Equals("help", StringComparison.OrdinalIgnoreCase)) state.Select(arg);
+        }
+        Help(player, state);
     }
 
     public override void Load(bool hotReload)
     {
-        AddCommand("css_coach", "Movement HUD: live, recap, off", (p, cmd) =>
-        {
-            if (p == null || p.IsBot) return;
-            var state = Get(p.Slot);
-            state.Select(cmd.ArgCount > 1 ? cmd.GetArg(1) : "");
-            Help(p, state);
-        });
+        const string usage = "Movement HUD: live, recap, off, help";
+        AddCommand("css_cope", usage, HandleCommand);
+        if (Config.EnableCoachAlias) AddCommand("css_coach", usage, HandleCommand);
         RegisterListener<Listeners.OnClientDisconnect>(slot => players.Remove(slot));
         RegisterListener<Listeners.OnMapStart>(_ =>
         {
